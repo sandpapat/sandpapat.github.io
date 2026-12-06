@@ -1,6 +1,6 @@
 # Papatchol (Sand) Thientong
 
-> PhD student in Linguistics at Chulalongkorn University, Bangkok, Thailand, supervised by Assoc. Prof. Attapol Thamrongrattanarit-Rutherford, and a member of the NLP@Chula research lab. Co-author of ThaiTrees, a 342-million-token parsed corpus of Thai.
+> PhD student in Linguistics at Chulalongkorn University, Bangkok, Thailand, supervised by Assoc. Prof. Attapol Thamrongrattanarit-Rutherford (who publishes as Attapol T. Rutherford), and a member of the NLP@Chula research lab. Currently working on personality, empathy and emotion in large language models. Co-author of ThaiTrees, a 342-million-token parsed corpus of Thai.
 
 ## Research interests
 
@@ -41,4 +41,5 @@
 - Email: papatchol.t@gmail.com
 - [GitHub](https://github.com/sandpapat)
 - [LinkedIn](https://www.linkedin.com/in/papatcholt/)
+- [Google Scholar](https://scholar.google.com/citations?user=DsSc6ngAAAAJ)
 - [CV (PDF)](https://sandpapat.github.io/CV.pdf)
