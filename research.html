@@ -22,12 +22,17 @@
   "@graph": [
     {
       "@type": "ScholarlyArticle",
+      "@id": "https://arxiv.org/abs/2609.27558",
+      "sameAs": "https://arxiv.org/abs/2609.27558",
       "name": "ThaiTrees: Thai Syntactic Dependency Trees Across Domains",
       "headline": "ThaiTrees: Thai Syntactic Dependency Trees Across Domains",
       "author": [
         {
           "@type": "Person",
+          "@id": "https://attapol.github.io/#person",
           "name": "Attapol T. Rutherford",
+          "alternateName": "Attapol Thamrongrattanarit-Rutherford",
+          "url": "https://attapol.github.io/",
           "affiliation": {
             "@type": "Organization",
             "name": "Department of Linguistics, Chulalongkorn University"
@@ -53,7 +58,10 @@
       "creator": [
         {
           "@type": "Person",
+          "@id": "https://attapol.github.io/#person",
           "name": "Attapol T. Rutherford",
+          "alternateName": "Attapol Thamrongrattanarit-Rutherford",
+          "url": "https://attapol.github.io/",
           "affiliation": {
             "@type": "Organization",
             "name": "Department of Linguistics, Chulalongkorn University"
@@ -67,11 +75,13 @@
         }
       ],
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "@id": "https://huggingface.co/datasets/nlp-chula/ThaiTrees",
       "inLanguage": "th",
       "url": "https://huggingface.co/datasets/nlp-chula/ThaiTrees",
       "citation": "https://arxiv.org/abs/2609.27558",
-      "sameAs": "https://github.com/nlp-chula/thaitrees",
       "datePublished": "2026",
+      "isAccessibleForFree": true,
+      "identifier": "nlp-chula/ThaiTrees",
       "keywords": [
         "Thai",
         "dependency parsing",
@@ -81,8 +91,12 @@
       ]
     },
     {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
+      "@id": "https://huggingface.co/nlp-chula/phayathaibert-thai-pos-tagger",
       "name": "PhayaThaiBERT Thai POS tagger",
+      "applicationCategory": "Machine learning model",
+      "identifier": "nlp-chula/phayathaibert-thai-pos-tagger",
+      "isBasedOn": "https://huggingface.co/clicknext/phayathaibert",
       "description": "PhayaThaiBERT fine-tuned for Universal POS tagging of Thai on the UD Thai-TUD treebank, with 90.64% test accuracy and 81.34% macro F1.",
       "author": {
         "@type": "Person",
@@ -155,7 +169,8 @@
                     <article class="entry" id="thaitrees">
                         <h3>ThaiTrees</h3>
                         <p class="entry-kind">Dataset, 2026. Licensed CC BY-SA 4.0.</p>
-                        <p class="prose">A 342-million-token corpus of Thai from four domains, parsed automatically under Universal Dependencies so that grammatical relations can be searched at corpus scale. It is released in three parts: the raw text, a frequency lexicon of 451,252 word forms, and 199,836,464 dependency edges in CoNLL-U. Created with Attapol T. Rutherford, Department of Linguistics, Chulalongkorn University.</p>
+                        <p class="prose">ThaiTrees is a corpus of 341,967,133 tokens of Thai (4,519,775 sentences in 366,120 documents) from news, Wikipedia, spoken transcripts and social media, parsed automatically under Universal Dependencies so that grammatical relations can be searched at corpus scale. It is by Attapol T. Rutherford and Papatchol Thientong (2026, arXiv:2609.27558) and is licensed CC BY-SA 4.0.</p>
+                        <p class="prose">It is released in three parts: the raw text, a frequency lexicon of 451,252 word forms, and 199,836,464 dependency edges in CoNLL-U. I built the corpus, its processing pipeline and the cross-domain analysis, supervised by Attapol T. Rutherford.</p>
                         <figure class="tree">
                             <svg viewBox="0 0 680 290" role="img" aria-label="Dependency tree of the Thai sentence ฉันกินข้าวที่ร้านอาหาร. The verb กิน is the root; ฉัน is its subject, ข้าว its object, and ร้านอาหาร an oblique marked by ที่.">
                               <!-- root -->
@@ -226,7 +241,7 @@
                     <article class="entry" id="pos-tagger">
                         <h3>PhayaThaiBERT Thai POS tagger</h3>
                         <p class="entry-kind">Model. Licensed MIT. Published by nlp-chula.</p>
-                        <p class="prose">PhayaThaiBERT (<code>clicknext/phayathaibert</code>) fine-tuned to assign the 15 Universal POS tags to Thai words, trained on the UD Thai-TUD treebank. I fine-tuned it for the ThaiTrees pipeline. It works best on text that is already split into words.</p>
+                        <p class="prose">The PhayaThaiBERT Thai POS tagger (<code>nlp-chula/phayathaibert-thai-pos-tagger</code>) assigns the 15 Universal POS tags to Thai words. Papatchol Thientong fine-tuned it from PhayaThaiBERT (<code>clicknext/phayathaibert</code>) on the UD Thai-TUD treebank for the ThaiTrees pipeline. It reaches 90.64% test accuracy and 81.34% macro F1 on UD Thai-TUD, and works best on text that is already split into words.</p>
                         <dl class="scores">
                             <dt>Test accuracy on UD Thai-TUD</dt><dd>90.64%</dd>
                             <dt>Macro F1</dt><dd>81.34%</dd>
