@@ -30,8 +30,15 @@
 - [Research](https://sandpapat.github.io/research.html)
 - [Projects](https://sandpapat.github.io/projects.html)
 - [About](https://sandpapat.github.io/about.html)
-- [Introducing Thaislate: AI-powered grammar learning](https://sandpapat.github.io/blog1.html)
-- [Building the neural pipeline: from translation to explanation](https://sandpapat.github.io/blog2.html)
-- [Training a custom BERT classifier for Thai–English tenses](https://sandpapat.github.io/blog3.html)
-- [User experience design for language learning](https://sandpapat.github.io/blog4.html)
-- [Measuring success: user analytics and performance](https://sandpapat.github.io/blog5.html)
+- [Introducing Thaislate: AI-Powered Grammar Learning](https://sandpapat.github.io/blog1.html)
+- [Building the Neural Pipeline: From Translation to Explanation](https://sandpapat.github.io/blog2.html)
+- [Training a Custom BERT Classifier for Thai-English Tenses](https://sandpapat.github.io/blog3.html)
+- [User Experience Design for Language Learning](https://sandpapat.github.io/blog4.html)
+- [Measuring Success: User Analytics and Performance](https://sandpapat.github.io/blog5.html)
+
+## Contact
+
+- Email: papatchol.t@gmail.com
+- [GitHub](https://github.com/sandpapat)
+- [LinkedIn](https://www.linkedin.com/in/papatcholt/)
+- [CV (PDF)](https://sandpapat.github.io/CV.pdf)

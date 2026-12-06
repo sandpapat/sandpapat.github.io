@@ -78,13 +78,6 @@
         "Universal Dependencies",
         "treebank",
         "corpus linguistics"
-      ],
-      "distribution": [
-        {
-          "@type": "DataDownload",
-          "encodingFormat": "application/x-parquet",
-          "contentUrl": "https://huggingface.co/datasets/nlp-chula/ThaiTrees"
-        }
       ]
     },
     {
@@ -103,8 +96,6 @@
       },
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://huggingface.co/nlp-chula/phayathaibert-thai-pos-tagger",
-      "codeRepository": "https://huggingface.co/nlp-chula/phayathaibert-thai-pos-tagger",
-      "programmingLanguage": "Python",
       "inLanguage": "th"
     }
   ]
@@ -168,17 +159,17 @@
                         <figure class="tree">
                             <svg viewBox="0 0 680 290" role="img" aria-label="Dependency tree of the Thai sentence ฉันกินข้าวที่ร้านอาหาร. The verb กิน is the root; ฉัน is its subject, ข้าว its object, and ร้านอาหาร an oblique marked by ที่.">
                               <!-- root -->
-                              <path class="arc arc-root" pathLength="1" d="M190 16 V178"/>
+                              <path class="arc arc-root" d="M190 16 V178"/>
                               <!-- nsubj: กิน → ฉัน -->
-                              <path class="arc" pathLength="1" d="M180 178 C180 96, 70 96, 70 178"/>
+                              <path class="arc" d="M180 178 C180 96, 70 96, 70 178"/>
                               <!-- obj: กิน → ข้าว -->
-                              <path class="arc" pathLength="1" d="M200 178 C200 96, 310 96, 310 178"/>
+                              <path class="arc" d="M200 178 C200 96, 310 96, 310 178"/>
                               <!-- obl: กิน → ร้านอาหาร -->
-                              <path class="arc" pathLength="1" d="M210 178 C210 -12, 580 -12, 580 178"/>
+                              <path class="arc" d="M210 178 C210 -12, 580 -12, 580 178"/>
                               <!-- case: ร้านอาหาร → ที่ -->
-                              <path class="arc" pathLength="1" d="M570 178 C570 96, 430 96, 430 178"/>
+                              <path class="arc" d="M570 178 C570 96, 430 96, 430 178"/>
                     
-                              <g class="settle">
+                              <g>
                                 <polygon class="head head-root" points="186,176 194,176 190,185"/>
                                 <polygon class="head" points="66,176 74,176 70,185"/>
                                 <polygon class="head" points="306,176 314,176 310,185"/>
@@ -192,11 +183,11 @@
                                 <text class="rel" x="500" y="110" text-anchor="middle">case</text>
                               </g>
                     
-                              <text class="word" x="70" y="222" text-anchor="middle">ฉัน</text>
-                              <text class="word" x="190" y="222" text-anchor="middle">กิน</text>
-                              <text class="word" x="310" y="222" text-anchor="middle">ข้าว</text>
-                              <text class="word" x="430" y="222" text-anchor="middle">ที่</text>
-                              <text class="word" x="580" y="222" text-anchor="middle">ร้านอาหาร</text>
+                              <text class="word" lang="th" x="70" y="222" text-anchor="middle">ฉัน</text>
+                              <text class="word" lang="th" x="190" y="222" text-anchor="middle">กิน</text>
+                              <text class="word" lang="th" x="310" y="222" text-anchor="middle">ข้าว</text>
+                              <text class="word" lang="th" x="430" y="222" text-anchor="middle">ที่</text>
+                              <text class="word" lang="th" x="580" y="222" text-anchor="middle">ร้านอาหาร</text>
                     
                               <text class="pos" x="70" y="252" text-anchor="middle">PRON</text>
                               <text class="pos" x="190" y="252" text-anchor="middle">VERB</text>
@@ -220,7 +211,7 @@
                             <tbody>
                                 <tr><th scope="row">News</th><td>100,846</td><td>52,641,127</td><td>897,348</td><td class="src">ThaiPBS website</td></tr>
                                 <tr><th scope="row">Wikipedia</th><td>175,069</td><td>101,378,583</td><td>1,303,443</td><td class="src">Thai Wikipedia, random sampling</td></tr>
-                                <tr><th scope="row">Spoken</th><td>2,505</td><td>30,238,809</td><td>266,944</td><td class="src">Transcribed podcasts, livestreams and film subtitles</td></tr>
+                                <tr><th scope="row">Spoken</th><td>2,505</td><td>30,238,809</td><td>266,944</td><td class="src">Manually transcribed YouTube podcasts, livestreams and film subtitles</td></tr>
                                 <tr><th scope="row">Social media</th><td>87,700</td><td>157,708,614</td><td>2,052,040</td><td class="src">Wisesight sentiment dataset and Pantip forum</td></tr>
                             </tbody>
                             <tfoot>
@@ -235,7 +226,7 @@
                     <article class="entry" id="pos-tagger">
                         <h3>PhayaThaiBERT Thai POS tagger</h3>
                         <p class="entry-kind">Model. Licensed MIT. Published by nlp-chula.</p>
-                        <p class="prose">PhayaThaiBERT fine-tuned to assign the 15 Universal POS tags to Thai words, trained on the UD Thai-TUD treebank. I fine-tuned it for the ThaiTrees pipeline. It works best on text that is already split into words.</p>
+                        <p class="prose">PhayaThaiBERT (<code>clicknext/phayathaibert</code>) fine-tuned to assign the 15 Universal POS tags to Thai words, trained on the UD Thai-TUD treebank. I fine-tuned it for the ThaiTrees pipeline. It works best on text that is already split into words.</p>
                         <dl class="scores">
                             <dt>Test accuracy on UD Thai-TUD</dt><dd>90.64%</dd>
                             <dt>Macro F1</dt><dd>81.34%</dd>
