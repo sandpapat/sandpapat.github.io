@@ -1,0 +1,37 @@
+# Papatchol (Sand) Thientong
+
+> PhD student in Linguistics at Chulalongkorn University, Bangkok, Thailand, supervised by Assoc. Prof. Attapol Thamrongrattanarit-Rutherford, and a member of the NLP@Chula research lab. Co-author of ThaiTrees, a 342-million-token parsed corpus of Thai.
+
+## Research interests
+
+- Personality, empathy and emotion in large language models
+- Linguistic phenomena in real-world conversation
+
+## Publication
+
+- [ThaiTrees: Thai Syntactic Dependency Trees Across Domains](https://arxiv.org/abs/2609.27558): Attapol T. Rutherford and Papatchol Thientong, 2026, arXiv:2609.27558.
+
+## Dataset
+
+- [ThaiTrees](https://huggingface.co/datasets/nlp-chula/ThaiTrees): 341,967,133 tokens of Thai in 4,519,775 sentences and 366,120 documents from four domains (news, Wikipedia, spoken transcripts, social media), parsed automatically under Universal Dependencies. Released as raw text, a frequency lexicon of 451,252 word forms, and 199,836,464 dependency edges in CoNLL-U. Licence CC BY-SA 4.0. The parses are not validated against human annotation.
+- [ThaiTrees code](https://github.com/nlp-chula/thaitrees)
+
+## Model
+
+- [PhayaThaiBERT Thai POS tagger](https://huggingface.co/nlp-chula/phayathaibert-thai-pos-tagger): PhayaThaiBERT fine-tuned by Papatchol Thientong for Universal POS tagging on UD Thai-TUD. Test accuracy 90.64%, macro F1 81.34%. Licence MIT. Published by nlp-chula.
+
+## Projects
+
+- [Thaislate](https://github.com/sandpapat/Thaislate): MSc dissertation at the University of Sheffield (2025, Distinction). A tool that translates Thai to English and explains English tenses to Thai learners in Thai.
+
+## Pages
+
+- [Home](https://sandpapat.github.io/)
+- [Research](https://sandpapat.github.io/research.html)
+- [Projects](https://sandpapat.github.io/projects.html)
+- [About](https://sandpapat.github.io/about.html)
+- [Introducing Thaislate: AI-powered grammar learning](https://sandpapat.github.io/blog1.html)
+- [Building the neural pipeline: from translation to explanation](https://sandpapat.github.io/blog2.html)
+- [Training a custom BERT classifier for Thai–English tenses](https://sandpapat.github.io/blog3.html)
+- [User experience design for language learning](https://sandpapat.github.io/blog4.html)
+- [Measuring success: user analytics and performance](https://sandpapat.github.io/blog5.html)

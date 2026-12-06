@@ -2,394 +2,98 @@
 <html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Papatchol (Sand) Thientong: PhD student in Linguistics at Chulalongkorn University, working on Thai NLP and empathy in AI-generated Thai.">
-    <title>Papatchol (Sand) Thientong</title>
-    <script>
-        /* Apply saved theme before paint to avoid a flash */
-        try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light'); } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
-    </script>
-    <link rel="stylesheet" href="style.css">
-    <!----Font awesome cdn  font icon css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <!----Google Fonts - Big Shoulders Display, IBM Plex Sans (+ Thai), IBM Plex Mono -->
+    <title>Papatchol (Sand) Thientong: NLP researcher, Chulalongkorn University</title>
+    <meta name="description" content="Papatchol (Sand) Thientong is a PhD student in Linguistics at Chulalongkorn University, researching personality, empathy and emotion in language models.">
+    <link rel="canonical" href="https://sandpapat.github.io/">
+    <meta property="og:title" content="Papatchol (Sand) Thientong: NLP researcher, Chulalongkorn University">
+    <meta property="og:description" content="Papatchol (Sand) Thientong is a PhD student in Linguistics at Chulalongkorn University, researching personality, empathy and emotion in language models.">
+    <meta property="og:url" content="https://sandpapat.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:image" content="https://sandpapat.github.io/images/my_photo_converted.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://sandpapat.github.io/",
+  "name": "Papatchol (Sand) Thientong",
+  "inLanguage": "en-GB",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://sandpapat.github.io/#person",
+    "name": "Papatchol Thientong",
+    "alternateName": "Sand",
+    "jobTitle": "PhD student in Linguistics",
+    "description": "PhD student in Linguistics at Chulalongkorn University, Bangkok, and member of the NLP@Chula research lab, supervised by Assoc. Prof. Attapol Thamrongrattanarit-Rutherford.",
+    "url": "https://sandpapat.github.io/",
+    "image": "https://sandpapat.github.io/images/my_photo_converted.jpg",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Department of Linguistics, Chulalongkorn University"
+    },
+    "memberOf": {
+      "@type": "Organization",
+      "name": "NLP@Chula",
+      "url": "https://attapol.github.io/lab.html"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Sheffield"
+    },
+    "knowsAbout": [
+      "Personality, empathy and emotion in large language models",
+      "Linguistic phenomena in real-world conversation",
+      "Thai natural language processing"
+    ],
+    "knowsLanguage": [
+      "th",
+      "en"
+    ],
+    "sameAs": [
+      "https://github.com/sandpapat",
+      "https://www.linkedin.com/in/papatcholt/"
+    ]
+  }
+}
+    </script>
 </head>
 <body>
-
-    <!-- Header -->
-    <header class="site-header">
-        <div class="wrapper header-inner">
-            <a href="#home" class="logo" aria-label="Back to top">
-                <span class="logo-plate">23</span>
-                <span class="logo-text">Sand Thientong</span>
-            </a>
-            <nav>
-                <button class="togglebtn" aria-label="Open menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="navlinks">
-                    <li><a href="#now">Now</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="#pitlane">Pit lane</a></li>
-                    <li><a href="#garage">Garage</a></li>
-                    <li><a href="#blog">Blog</a></li>
-                    <li><a href="#radio">Contact</a></li>
-                    <li>
-                        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark mode">
-                            <i class="fa-solid fa-moon" id="theme-icon"></i>
-                        </button>
-                    </li>
-                </ul>
+    <div class="page">
+        <header class="masthead">
+            <a class="masthead-name" href="index.html">Papatchol Thientong</a>
+            <nav aria-label="Pages">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="research.html">Research</a>
+                <a href="projects.html">Projects</a>
+                <a href="CV.pdf">CV</a>
+                <a href="about.html">About</a>
             </nav>
-        </div>
-        <!-- Chequered strip; the kart tracks scroll progress -->
-        <div class="track" aria-hidden="true">
-            <div class="kart" id="kart">
-                <svg viewBox="0 0 40 18" width="40" height="18">
-                    <rect x="6" y="6" width="26" height="6" rx="2" fill="currentColor"/>
-                    <rect x="16" y="2" width="8" height="5" rx="2" fill="currentColor"/>
-                    <circle cx="10" cy="13" r="4" fill="#16181b"/>
-                    <circle cx="30" cy="13" r="4" fill="#16181b"/>
-                    <rect x="32" y="7" width="6" height="3" rx="1" fill="currentColor"/>
-                </svg>
-            </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- Hero: live timing -->
-    <section id="home" class="hero">
-        <div class="wrapper hero-grid">
-            <div class="hero-text">
-                <p class="eyebrow"><span class="status-light" aria-hidden="true"></span> Live timing · Bangkok · updated Sept 2026</p>
-                <h1>Papatchol<br><span class="nick">“Sand”</span> Thientong</h1>
-                <p class="hero-lede">PhD student in Linguistics at Chulalongkorn University, studying why LLMs sound cold in Thai.</p>
-
-                <div class="radio" aria-live="polite">
-                    <div class="radio-label"><i class="fa-solid fa-headset"></i> Team radio</div>
-                    <p class="radio-msg" id="radio-msg">“Parsed 200 million Thai dependency arcs. Still can’t parse my own to-do list.”</p>
-                    <button class="radio-next" id="radio-next">Next message <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-
-                <div class="btn-group">
-                    <a href="https://arxiv.org/abs/2609.27558" class="btn btn-primary" target="_blank" rel="noopener">Read ThaiTrees</a>
-                    <a href="CV.pdf" class="btn" download>Download CV</a>
-                    <a href="#radio" class="btn btn-ghost">Say hi</a>
-                </div>
-            </div>
-
-            <div class="timing" role="table" aria-label="What I'm doing now, as a timing screen">
-                <div class="timing-head" role="row">
-                    <span role="columnheader">Pos</span>
-                    <span role="columnheader">Entry</span>
-                    <span role="columnheader">Status</span>
-                </div>
-                <div class="timing-row" role="row">
-                    <span class="pos" role="cell">1</span>
-                    <span class="entry" role="cell"><strong>PhD Linguistics</strong><small>Chulalongkorn University · Year 1</small></span>
-                    <span class="status s-green" role="cell">In session</span>
-                </div>
-                <div class="timing-row" role="row">
-                    <span class="pos" role="cell">2</span>
-                    <span class="entry" role="cell"><strong>ThaiTrees</strong><small>arXiv:2609.27558 · 342M tokens</small></span>
-                    <span class="status s-purple" role="cell">Personal best</span>
-                </div>
-                <div class="timing-row" role="row">
-                    <span class="pos" role="cell">3</span>
-                    <span class="entry" role="cell"><strong>Eccelix AI Solutions</strong><small>Co-founder</small></span>
-                    <span class="status s-green" role="cell">Running</span>
-                </div>
-                <div class="timing-row" role="row">
-                    <span class="pos" role="cell">4</span>
-                    <span class="entry" role="cell"><strong>MSc Speech &amp; Language Processing</strong><small>University of Sheffield</small></span>
-                    <span class="status s-flag" role="cell">Distinction</span>
-                </div>
-                <div class="timing-foot">
-                    <span><i class="s-dot s-green"></i> active</span>
-                    <span><i class="s-dot s-purple"></i> personal best</span>
-                    <span><i class="s-dot s-flag"></i> finished</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- P1 · Now -->
-    <section id="now" class="section">
-        <div class="wrapper">
-            <h2 class="pitboard"><span class="pb-pos">P1</span> Now</h2>
-            <div class="now-grid">
-                <figure class="driver-card">
-                    <img src="images/my_photo_converted.jpg" alt="Portrait of Sand Thientong">
-                    <figcaption>
-                        <span class="driver-no">#23</span>
-                        <span>Papatchol Thientong</span>
-                        <span class="driver-team">Chula Linguistics · Year 1</span>
-                    </figcaption>
-                </figure>
-                <ul class="now-list">
-                    <li>
-                        <span class="now-key">Studying</span>
-                        <span>Year 1 of a PhD in Linguistics at Chulalongkorn University, supervised by Assoc. Prof. Attapol Thamrongrattanarit-Rutherford. This semester: NLP III, Psycholinguistics, and Phonology &amp; Syntax.</span>
-                    </li>
-                    <li>
-                        <span class="now-key">Building</span>
-                        <span>Eccelix AI Solutions, which I co-founded with four friends from Sheffield.</span>
-                    </li>
-                    <li>
-                        <span class="now-key">Just shipped</span>
-                        <span>ThaiTrees, a 342-million-token parsed corpus of Thai across four domains, now on arXiv.</span>
-                    </li>
-                    <li>
-                        <span class="now-key">Off track</span>
-                        <span>Six-hour team endurance races in the EasyKart Championship, cooking for my two dogs, and studying poker theory I don’t use.</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- P2 · Research -->
-    <section id="research" class="section section-alt">
-        <div class="wrapper">
-            <h2 class="pitboard"><span class="pb-pos">P2</span> Research</h2>
-            <div class="research-grid">
-                <div class="research-question">
-                    <p class="eyebrow">Dissertation direction</p>
-                    <h3>Why does AI-generated Thai sound polite but cold?</h3>
-                    <p>English builds empathy mostly from emotion vocabulary. Thai carries much of it in grammar: sentence-final particles like <span lang="th">นะ</span> and <span lang="th">เนอะ</span>, set expressions like <span lang="th">ไม่เป็นไร</span> and <span lang="th">สู้ ๆ</span>, and leaving things unsaid. My hypothesis is that LLM Thai gets the grammar and politeness right but misses these interactional signals. I’m testing this in everyday comforting conversations.</p>
-                    <ul class="tags">
-                        <li>Thai treebanks</li>
-                        <li>Dependency parsing</li>
-                        <li>Register variation</li>
-                        <li>Affect &amp; empathy in LLMs</li>
-                    </ul>
-                </div>
-                <div class="publication">
-                    <p class="eyebrow">Publication</p>
-                    <p class="citation">Rutherford, A. T. &amp; <strong>Thientong, P.</strong> (2026). <em>ThaiTrees: Thai Syntactic Distribution Across Domains.</em> arXiv:2609.27558.</p>
-                    <div class="chips">
-                        <span class="chip"><b>342M</b> tokens</span>
-                        <span class="chip"><b>4</b> domains</span>
-                        <span class="chip"><b>199.8M</b> dependency edges</span>
-                        <span class="chip"><b>451k</b> word forms</span>
-                    </div>
-                    <div class="link-row">
-                        <a href="https://arxiv.org/abs/2609.27558" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> Paper</a>
-                        <a href="https://github.com/nlp-chula/thaitrees" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Corpus &amp; data</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- P3 · Pit lane (experience) -->
-    <section id="pitlane" class="section">
-        <div class="wrapper">
-            <h2 class="pitboard"><span class="pb-pos">P3</span> Pit lane</h2>
-            <p class="section-intro">Education and work, most recent first.</p>
-            <ol class="laps">
-                <li class="lap">
-                    <span class="lap-time">2026–now</span>
-                    <div>
-                        <h3>PhD in Linguistics</h3>
-                        <p class="lap-where">Chulalongkorn University, Bangkok</p>
-                        <p>Thai NLP and empathy in AI-generated Thai, in Prof. Attapol’s lab. A grades in Computational Linguistics (NLP II) and Semantics, transferred into the programme.</p>
-                    </div>
-                </li>
-                <li class="lap">
-                    <span class="lap-time">2025–now</span>
-                    <div>
-                        <h3>Co-founder</h3>
-                        <p class="lap-where">Eccelix AI Solutions</p>
-                        <p>An AI solutions company started with four friends from Sheffield.</p>
-                    </div>
-                </li>
-                <li class="lap">
-                    <span class="lap-time">2024–25</span>
-                    <div>
-                        <h3>MSc Computer Science with Speech and Language Processing</h3>
-                        <p class="lap-where">University of Sheffield, UK</p>
-                        <p>Distinction (weighted average 75.83; dissertation 77). Dissertation: Thaislate, an LLM-based Thai–English grammar learning tool.</p>
-                    </div>
-                </li>
-                <li class="lap">
-                    <span class="lap-time">2022–23</span>
-                    <div>
-                        <h3>Chief Operating Officer</h3>
-                        <p class="lap-where">Interpal English School, Bangkok</p>
-                        <p>Built the school’s operational framework and its “Hybrid English” teaching method.</p>
-                    </div>
-                </li>
-                <li class="lap">
-                    <span class="lap-time">2019–23</span>
-                    <div>
-                        <h3>BEng Automotive Engineering</h3>
-                        <p class="lap-where">Chulalongkorn University International School of Engineering</p>
-                        <p>Class president and CFO of the Chulalongkorn University Racing Electric club. This is where the karting started.</p>
-                    </div>
-                </li>
-                <li class="lap">
-                    <span class="lap-time">2018–22</span>
-                    <div>
-                        <h3>English Tutor &amp; Team Leader</h3>
-                        <p class="lap-where">Monkey Monkey Tutoring School, Bangkok</p>
-                        <p>Taught classes of 1 to 30 students and led the part-time tutor team. Also taught a TOEIC course at Valaya Alongkorn Rajabhat University in 2023.</p>
-                    </div>
-                </li>
-            </ol>
-            <p class="certs"><span>IELTS 8.5</span><span>TOEIC 985/990</span><span>Thai (native) · English (C2)</span><span>Python · PyTorch · Stanza · PyThaiNLP · LangGraph · XeLaTeX</span></p>
-        </div>
-    </section>
-
-    <!-- P4 · Garage (projects) -->
-    <section id="garage" class="section section-alt">
-        <div class="wrapper">
-            <h2 class="pitboard"><span class="pb-pos">P4</span> Garage</h2>
-            <div class="garage-grid">
-                <article class="car car-featured">
-                    <p class="eyebrow">Corpus · 2026</p>
-                    <h3>ThaiTrees</h3>
-                    <p>A parsed corpus for comparing Thai syntax across news, Wikipedia, speech and social media. The pipeline runs CRFcut, AttaCut, AttaParse and a PhayaThaiBERT POS tagger I fine-tuned for the paper. The domains split into a formal pair (news and Wikipedia) and a conversational pair (speech and social media), by word frequency and by syntax.</p>
-                    <div class="chips">
-                        <span class="chip"><b>90.64%</b> POS accuracy</span>
-                        <span class="chip"><b>4.5M</b> sentences</span>
-                        <span class="chip"><b>5,944</b> edge patterns</span>
-                    </div>
-                    <div class="link-row">
-                        <a href="https://arxiv.org/abs/2609.27558" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> Paper</a>
-                        <a href="https://github.com/nlp-chula/thaitrees" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-                    </div>
-                </article>
-                <article class="car">
-                    <p class="eyebrow">MSc dissertation · 2025</p>
-                    <h3>Thaislate</h3>
-                    <p>A translation tool that explains English tenses to Thai learners in Thai. Typhoon-Translate-4B translates, an XLM-RoBERTa classifier identifies the tense, and Typhoon-2.1-Instruct writes the explanation. It ran as a Flask app on GCP and was tested in an ethics-approved user study.</p>
-                    <div class="chips">
-                        <span class="chip"><b>94.7%</b> tense accuracy</span>
-                        <span class="chip"><b>38</b> participants</span>
-                        <span class="chip"><b>4.33</b>/5 rating</span>
-                    </div>
-                    <div class="link-row">
-                        <a href="https://github.com/sandpapat/Thaislate" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-                        <a href="images/Thaislate (Reduced size).pdf" target="_blank"><i class="fa-solid fa-book"></i> Dissertation</a>
-                        <a href="images/Thaislate (Journal).pdf" target="_blank"><i class="fa-solid fa-file"></i> Short version</a>
-                        <a href="#blog"><i class="fa-solid fa-pen-nib"></i> Blog series</a>
-                    </div>
-                </article>
-            </div>
-            <div class="earlier">
-                <p class="eyebrow">Earlier work</p>
-                <ul>
-                    <li><strong>Traffic signal optimisation</strong>: an AnyLogic simulation of a Bangkok intersection that improved traffic flow by 27%.</li>
-                    <li><strong>Water pH analysis</strong>: stepwise linear regression of drinking-water pH against weather factors (R² = 0.36).</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Blog -->
-    <section id="blog" class="section">
-        <div class="wrapper">
-            <h2 class="pitboard"><span class="pb-pos">P5</span> Blog</h2>
-            <p class="section-intro">The Thaislate series (2025): five posts on building my MSc dissertation, from the idea to the user study.</p>
-            <ol class="posts">
-                <li><a href="blog1.html"><span class="post-no">01</span><span class="post-title">Introducing Thaislate: AI-powered grammar learning</span><span class="post-meta">8 min</span></a></li>
-                <li><a href="blog2.html"><span class="post-no">02</span><span class="post-title">Building the neural pipeline: from translation to explanation</span><span class="post-meta">6 min</span></a></li>
-                <li><a href="blog3.html"><span class="post-no">03</span><span class="post-title">Training a custom BERT classifier for Thai–English tenses</span><span class="post-meta">7 min</span></a></li>
-                <li><a href="blog4.html"><span class="post-no">04</span><span class="post-title">User experience design for language learning</span><span class="post-meta">5 min</span></a></li>
-                <li><a href="blog5.html"><span class="post-no">05</span><span class="post-title">Measuring success: user analytics and performance</span><span class="post-meta">6 min</span></a></li>
-            </ol>
-        </div>
-    </section>
-
-    <!-- P6 · Radio (contact) -->
-    <section id="radio" class="section section-dark">
-        <div class="wrapper radio-grid">
+        <main class="home">
+            <img class="home-photo" src="images/my_photo_converted.jpg" alt="Portrait of Papatchol Thientong">
             <div>
-                <h2 class="pitboard"><span class="pb-pos">P6</span> Radio</h2>
-                <p class="bio">Part-time introvert, full-time overthinker. I went from teaching people English to teaching machines Thai, and now I’m working out why the machines still sound like a customer-service script. Most race weekends I’m at the kart track pretending to be Alex Albon (fellow Thai representing!) and planning endurance stints to three decimal places before driving them on instinct anyway. Off track, I cook home-made meals for Afong and Otueng (my dogs eat better than I do), read GTO poker charts instead of winning actual poker, and play Valorant and FC Online with a Man Utd historical squad.</p>
+                <h1>Papatchol (Sand) Thientong</h1>
+                <p class="home-contact"><a href="mailto:papatchol.t@gmail.com">papatchol.t@gmail.com</a></p>
+                <p class="say">I am a PhD student at the Department of Linguistics, Chulalongkorn University in Bangkok, Thailand, supervised by Assoc. Prof. Attapol Thamrongrattanarit-Rutherford. My research interests are personality, empathy and emotion in large language models, and linguistic phenomena in real-world conversation.</p>
+                <p class="say">I am part of the <a href="https://attapol.github.io/lab.html">NLP@Chula</a> research lab. I co-authored <a href="research.html#thaitrees">ThaiTrees</a>, a 342-million-token parsed corpus of Thai across four domains.</p>
+                <h2 class="quiet">Research interests</h2>
+                <ul class="interests">
+                    <li>Personality, empathy and emotion in large language models</li>
+                    <li>Linguistic phenomena in real-world conversation</li>
+                </ul>
+                <p class="home-links"><a href="https://github.com/sandpapat">GitHub</a><a href="https://www.linkedin.com/in/papatcholt/">LinkedIn</a><a href="CV.pdf">CV (PDF)</a></p>
             </div>
-            <div class="contact-card">
-                <a href="mailto:papatchol.t@gmail.com" class="contact-line"><i class="fa-solid fa-envelope"></i> papatchol.t@gmail.com</a>
-                <a href="https://www.linkedin.com/in/papatcholt/" target="_blank" rel="noopener" class="contact-line"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/papatcholt</a>
-                <a href="https://github.com/sandpapat" target="_blank" rel="noopener" class="contact-line"><i class="fa-brands fa-github"></i> github.com/sandpapat</a>
-                <p class="contact-line"><i class="fa-brands fa-line"></i> Line ID: dewsand</p>
-                <div class="social">
-                    <a href="https://www.facebook.com/Papatchol.Thientong" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/sandpapat/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
+        </main>
 
-    <footer class="site-footer">
-        <div class="wrapper">
+        <footer class="colophon">
             <span>© 2026 Papatchol Thientong</span>
-            <span class="footer-flag" aria-hidden="true"></span>
-        </div>
-    </footer>
-
-    <script>
-        /** Mobile navigation **/
-        var togglebtn = document.querySelector(".togglebtn");
-        var nav = document.querySelector(".navlinks");
-        togglebtn.addEventListener("click", function () {
-            this.classList.toggle("click");
-            nav.classList.toggle("open");
-            this.setAttribute("aria-expanded", nav.classList.contains("open"));
-        });
-        nav.querySelectorAll("a").forEach(function (a) {
-            a.addEventListener("click", function () {
-                nav.classList.remove("open");
-                togglebtn.classList.remove("click");
-                togglebtn.setAttribute("aria-expanded", "false");
-            });
-        });
-
-        /** Team radio: cycle taglines **/
-        var messages = [
-            "“Parsed 200 million Thai dependency arcs. Still can’t parse my own to-do list.”",
-            "“Researching why AI can’t say นะ properly. Also can’t say no to side projects.”",
-            "“Will overthink a go-kart stint plan to three decimal places, then drive it anyway.”"
-        ];
-        var msgIndex = 0;
-        var radioMsg = document.getElementById("radio-msg");
-        document.getElementById("radio-next").addEventListener("click", function () {
-            msgIndex = (msgIndex + 1) % messages.length;
-            radioMsg.classList.remove("in");
-            void radioMsg.offsetWidth;
-            radioMsg.textContent = messages[msgIndex];
-            radioMsg.classList.add("in");
-        });
-
-        /** Kart follows scroll progress **/
-        var kart = document.getElementById("kart");
-        function moveKart() {
-            var max = document.documentElement.scrollHeight - window.innerHeight;
-            var progress = max > 0 ? window.scrollY / max : 0;
-            var travel = window.innerWidth - kart.offsetWidth;
-            kart.style.transform = "translateX(" + (progress * travel) + "px)";
-        }
-        window.addEventListener("scroll", moveKart, { passive: true });
-        window.addEventListener("resize", moveKart);
-        moveKart();
-
-        /** Theme toggle **/
-        function updateThemeIcon(theme) {
-            document.getElementById("theme-icon").className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
-        }
-        updateThemeIcon(document.documentElement.getAttribute("data-theme"));
-        document.getElementById("theme-toggle").addEventListener("click", function () {
-            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", next);
-            try { localStorage.setItem("theme", next); } catch (e) {}
-            updateThemeIcon(next);
-        });
-    </script>
+        </footer>
+    </div>
 </body>
 </html>
