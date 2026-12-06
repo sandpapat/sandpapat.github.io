@@ -68,7 +68,7 @@
                     <p><strong>Overview:</strong> Achieving 94.7% accuracy on English tense classification required careful model selection and training strategies specifically designed for Thai learners' common grammatical errors. This post explores the development of a hierarchical 24-category classification system that forms the heart of Thaislate's educational intelligence.</p>
                 </div>
 
-                <h2>The Critical Need for Specialized Tense Classification</h2>
+                <h2>The Critical Need for Specialised Tense Classification</h2>
 
                 <p>The development of a dedicated tense classification model emerged from a fundamental limitation discovered during system testing: general-purpose language models consistently failed at accurate tense identification, which would have undermined the entire educational purpose of the system.</p>
 
@@ -83,7 +83,7 @@
 
                 <h2>Design Requirements for Educational Reliability</h2>
 
-                <p>This discovery necessitated developing a classification system optimized specifically for educational reliability:</p>
+                <p>This discovery necessitated developing a classification system optimised specifically for educational reliability:</p>
 
                 <div class="advantages-list">
                     <h4>Core Requirements</h4>
@@ -106,7 +106,7 @@
                         <div class="tense-example">FACT: The sun rises in the east</div>
                         <div class="tense-example">HAPPENING: They are discussing the budget</div>
                         <div class="tense-example">PROGRESS: The crew is building the bridge</div>
-                        <div class="tense-example">+ 5 more specialized categories</div>
+                        <div class="tense-example">+ 5 more specialised categories</div>
                     </div>
 
                     <div class="tense-category">
@@ -123,7 +123,7 @@
                         <div class="tense-example">INTERRUPT: I was watching TV when he called</div>
                         <div class="tense-example">BEFOREPAST: She had left before the party</div>
                         <div class="tense-example">DURATION: They had been driving for hours</div>
-                        <div class="tense-example">+ 1 more specialized category</div>
+                        <div class="tense-example">+ 1 more specialised category</div>
                     </div>
 
                     <div class="tense-category">
@@ -132,7 +132,7 @@
                         <div class="tense-example">PROMISE: I will always support you</div>
                         <div class="tense-example">RIGHTNOW: I'll open the window right now</div>
                         <div class="tense-example">PREDICT: Scientists will have developed a vaccine</div>
-                        <div class="tense-example">+ 2 more specialized categories</div>
+                        <div class="tense-example">+ 2 more specialised categories</div>
                     </div>
                 </div>
 
@@ -166,7 +166,7 @@
 
                 <h3>Manual Annotation Process</h3>
 
-                <p>The 2,505 fine-grained labels were manually annotated by analyzing each sentence for its primary tense usage pattern and labeling according to the 24-category taxonomy framework. Labels were assigned based on Thai teaching methodology and learning objectives, with ambiguous cases resolved using context and primary grammatical intent.</p>
+                <p>The 2,505 fine-grained labels were manually annotated by analysing each sentence for its primary tense usage pattern and labelling according to the 24-category taxonomy framework. Labels were assigned based on Thai teaching methodology and learning objectives, with ambiguous cases resolved using context and primary grammatical intent.</p>
 
                 <div class="highlight-box">
                     <h3>Ethical Considerations</h3>
@@ -201,9 +201,9 @@
                     </div>
                 </div>
 
-                <h2>Training Strategy and Loss Optimization</h2>
+                <h2>Training Strategy and Loss Optimisation</h2>
 
-                <p>The model uses weighted loss optimization that balances both classification levels to ensure both temporal consistency and detailed grammatical accuracy:</p>
+                <p>The model uses weighted loss optimisation that balances both classification levels to ensure both temporal consistency and detailed grammatical accuracy:</p>
 
                 <div class="training-details">
                     <h3>Weighted Loss Distribution</h3>
@@ -213,7 +213,7 @@
                     </div>
 
                     <ul>
-                        <li><strong>70% weight on fine-grained accuracy:</strong> Prioritizes the detailed classifications needed for grammar instruction</li>
+                        <li><strong>70% weight on fine-grained accuracy:</strong> Prioritises the detailed classifications needed for grammar instruction</li>
                         <li><strong>30% weight on coarse accuracy:</strong> Ensures temporal consistency and provides fallback capability</li>
                         <li><strong>Combined loss function:</strong> Prevents the model from achieving fine-grained accuracy at the expense of basic temporal understanding</li>
                     </ul>
@@ -230,7 +230,7 @@
 
                 <h2>Performance Results</h2>
 
-                <p>The specialized classification system demonstrates significant improvements over general-purpose models:</p>
+                <p>The specialised classification system demonstrates significant improvements over general-purpose models:</p>
 
                 <div class="performance-metrics">
                     <h3>Classification Performance</h3>
@@ -277,7 +277,7 @@
                 <p>The hierarchical BERT classifier represents a significant contribution to educational natural language processing:</p>
 
                 <ul>
-                    <li><strong>Specialized Taxonomy:</strong> First implementation of Thai learner-specific English tense categories</li>
+                    <li><strong>Specialised Taxonomy:</strong> First implementation of Thai learner-specific English tense categories</li>
                     <li><strong>Hierarchical Design:</strong> Novel dual-head architecture for educational classification</li>
                     <li><strong>Consistency Achievement:</strong> Reliable performance crucial for educational applications</li>
                     <li><strong>Cross-linguistic Bridge:</strong> Effective handling of Thai-English grammatical differences</li>
