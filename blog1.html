@@ -2,182 +2,68 @@
 <html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Introducing Thaislate: AI-Powered Grammar Learning | Papatchol (Sand) Thientong</title>
-    <link rel="stylesheet" href="style.css">
-    <!----Font awesome cdn  font icon css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <!----Google Fonts - Big Shoulders Display, IBM Plex -->
+    <meta name="description" content="Part 1 of the Thaislate series: why Thai learners struggle with English tenses and how an LLM-based tool can explain them.">
+    <link rel="canonical" href="https://sandpapat.github.io/blog1.html">
+    <meta property="og:title" content="Introducing Thaislate: AI-Powered Grammar Learning | Papatchol (Sand) Thientong">
+    <meta property="og:description" content="Part 1 of the Thaislate series: why Thai learners struggle with English tenses and how an LLM-based tool can explain them.">
+    <meta property="og:url" content="https://sandpapat.github.io/blog1.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://sandpapat.github.io/images/my_photo_converted.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        /* Force light theme for blog pages */
-        html {
-            background: #eceef0 !important;
-        }
-
-        .blog-page {
-            min-height: 100vh;
-            background-color: #eceef0;
-            color: #222222;
-            padding: 40px 0;
-        }
-        .blog-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .blog-header h1 {
-            font-size: 2.5em;
-            color: #d8261c;
-            margin-bottom: 10px;
-        }
-        .blog-meta {
-            color: #666666;
-            margin-bottom: 20px;
-        }
-        .blog-category {
-            background: #d8261c;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            margin-right: 10px;
-        }
-        .back-to-portfolio {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .back-to-portfolio a {
-            color: #d8261c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .back-to-portfolio a:hover {
-            text-decoration: underline;
-        }
-        .blog-content {
-            max-width: 800px;
-            margin: 0 auto;
-            line-height: 1.6;
-            padding: 0 20px;
-        }
-        .blog-content h2 {
-            color: #d8261c;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            font-size: 1.8em;
-        }
-        .blog-content h3 {
-            color: #444444;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            font-size: 1.4em;
-        }
-        .blog-content p {
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-        .highlight-box {
-            background: #f8f9fa;
-            border-left: 4px solid #d8261c;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-        .objectives-list {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        .objectives-list ol {
-            margin-left: 20px;
-        }
-        .objectives-list li {
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-        .objectives-list strong {
-            color: #d8261c;
-        }
-        .blog-image {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .blog-image img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .research-question {
-            background: linear-gradient(135deg, rgba(216, 38, 28, 0.1), rgba(216, 38, 28, 0.05));
-            border: 2px solid #d8261c;
-            padding: 25px;
-            border-radius: 15px;
-            margin: 30px 0;
-            text-align: center;
-        }
-        .research-question h3 {
-            color: #d8261c;
-            margin-bottom: 15px;
-        }
-        .research-question p {
-            font-size: 1.1em;
-            font-weight: 500;
-            margin: 0;
-        }
-        .chapter-overview {
-            background: #f5f6f7;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .chapter-overview h3 {
-            color: #d8261c;
-            margin-bottom: 20px;
-        }
-        .chapter-item {
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #dee2e6;
-        }
-        .chapter-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-            margin-bottom: 0;
-        }
-        .chapter-title {
-            color: #333333;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-    </style>
-    <link rel="stylesheet" href="blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Introducing Thaislate: AI-Powered Grammar Learning",
+  "url": "https://sandpapat.github.io/blog1.html",
+  "datePublished": "2025-09",
+  "inLanguage": "en-GB",
+  "description": "Part 1 of the Thaislate series: why Thai learners struggle with English tenses and how an LLM-based tool can explain them.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sandpapat.github.io/#person",
+    "name": "Papatchol Thientong",
+    "url": "https://sandpapat.github.io/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "The Thaislate series",
+    "url": "https://sandpapat.github.io/projects.html#writing"
+  },
+  "position": 1
+}
+    </script>
 </head>
 <body>
-    <div class="blog-page">
-        <div class="wrapper">
-            <div class="back-to-portfolio">
-                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-                <span class="series-label">The Thaislate series (2025) · Part 1 of 5</span>
-            </div>
+    <div class="page">
+        <header class="masthead">
+            <a class="masthead-name" href="index.html">Papatchol Thientong</a>
+            <nav aria-label="Pages">
+                <a href="index.html">Home</a>
+                <a href="research.html">Research</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="CV.pdf">CV</a>
+                <a href="about.html">About</a>
+            </nav>
+        </header>
 
-            <div class="blog-header">
-                <h1>Introducing Thaislate: AI-Powered Grammar Learning</h1>
-                <div class="blog-meta">
-                    <span class="blog-category">NLP</span>
-                    <span>September 2025</span> • <span>8 min read</span>
+        <main>
+            <article class="post">
+                <div class="post-head">
+                    <h1>Introducing Thaislate: AI-Powered Grammar Learning</h1>
+                    <p class="post-meta">The Thaislate series, part 1 of 5. September 2025. 8 min read.</p>
                 </div>
-            </div>
-
-            <div class="blog-image">
+                <div class="post-body">
+                <div class="blog-image">
                 <img src="images/Thaislate figures/Thai_page.jpg" alt="Thaislate Thai Interface">
             </div>
 
-            <div class="blog-content">
                 <div class="highlight-box">
                     <p><strong>Abstract:</strong> Thai learners struggle with English tenses because Thai lacks grammatical tense markers. Existing translation tools provide corrections without explanations, leaving learners unable to understand their errors. This dissertation develops Thaislate, a proof-of-concept system demonstrating how large language models can bridge this gap through context-aware grammar explanations.</p>
                 </div>
@@ -273,25 +159,30 @@
                 <div class="highlight-box">
                     <h3>Next Steps</h3>
                     <p>Explore the technical details of how Thaislate works in the following blog posts:</p>
-                    <ul style="margin-top: 15px;">
-                        <li><a href="blog2.html" style="color: #d8261c;">Building the Neural Pipeline: From Translation to Explanation</a></li>
-                        <li><a href="blog3.html" style="color: #d8261c;">Training a Custom BERT Classifier for Thai-English Tenses</a></li>
-                        <li><a href="blog4.html" style="color: #d8261c;">User Experience Design for Language Learning</a></li>
-                        <li><a href="blog5.html" style="color: #d8261c;">Measuring Success: User Analytics and Performance</a></li>
+                    <ul>
+                        <li><a href="blog2.html">Building the Neural Pipeline: From Translation to Explanation</a></li>
+                        <li><a href="blog3.html">Training a Custom BERT Classifier for Thai-English Tenses</a></li>
+                        <li><a href="blog4.html">User Experience Design for Language Learning</a></li>
+                        <li><a href="blog5.html">Measuring Success: User Analytics and Performance</a></li>
                     </ul>
                 </div>
 
-                <div style="text-align: center; margin: 40px 0;">
-                    <a href="https://github.com/sandpapat/Thaislate" target="_blank" style="background: #333; color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; margin: 0 10px;">
-                        <i class="fa-brands fa-github"></i> Source Code
+                <div class="sources cta">
+                    <a href="https://github.com/sandpapat/Thaislate">
+                        Source Code
                     </a>
                 </div>
-            </div>
+                </div>
+                <nav class="post-nav" aria-label="Posts">
+                    <a href="blog2.html" rel="next">Next: Building the Neural Pipeline: From Translation to Explanation</a>
+                    <a href="projects.html#writing">All writing</a>
+                </nav>
+            </article>
+        </main>
 
-            <div class="back-to-portfolio" style="margin-top: 40px;">
-                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-            </div>
-        </div>
+        <footer class="colophon">
+            <span>© 2026 Papatchol Thientong</span>
+        </footer>
     </div>
 </body>
 </html>

@@ -2,317 +2,68 @@
 <html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Measuring Success: User Analytics and Performance | Papatchol (Sand) Thientong</title>
-    <link rel="stylesheet" href="style.css">
-    <!----Font awesome cdn  font icon css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <!----Google Fonts - Big Shoulders Display, IBM Plex -->
+    <meta name="description" content="Part 5 of the Thaislate series: results of the Thaislate user study, usage analytics and system performance.">
+    <link rel="canonical" href="https://sandpapat.github.io/blog5.html">
+    <meta property="og:title" content="Measuring Success: User Analytics and Performance | Papatchol (Sand) Thientong">
+    <meta property="og:description" content="Part 5 of the Thaislate series: results of the Thaislate user study, usage analytics and system performance.">
+    <meta property="og:url" content="https://sandpapat.github.io/blog5.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://sandpapat.github.io/images/my_photo_converted.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        /* Force light theme for blog pages */
-        html {
-            background: #eceef0 !important;
-        }
-
-        .blog-page {
-            min-height: 100vh;
-            background-color: #eceef0;
-            color: #222222;
-            padding: 40px 0;
-        }
-        .blog-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .blog-header h1 {
-            font-size: 2.5em;
-            color: #d8261c;
-            margin-bottom: 10px;
-        }
-        .blog-meta {
-            color: #666666;
-            margin-bottom: 20px;
-        }
-        .blog-category {
-            background: #6f42c1;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            margin-right: 10px;
-        }
-        .back-to-portfolio {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .back-to-portfolio a {
-            color: #d8261c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .back-to-portfolio a:hover {
-            text-decoration: underline;
-        }
-        .blog-content {
-            max-width: 800px;
-            margin: 0 auto;
-            line-height: 1.6;
-            padding: 0 20px;
-        }
-        .blog-content h2 {
-            color: #d8261c;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            font-size: 1.8em;
-        }
-        .blog-content h3 {
-            color: #444444;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            font-size: 1.4em;
-        }
-        .blog-content p {
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-        .highlight-box {
-            background: #f8f9fa;
-            border-left: 4px solid #d8261c;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-        .key-insight {
-            background: linear-gradient(135deg, #6f42c120, #6f42c110);
-            border: 2px solid #6f42c1;
-            padding: 25px;
-            border-radius: 15px;
-            margin: 30px 0;
-        }
-        .key-insight h3 {
-            color: #6f42c1;
-            margin-bottom: 15px;
-            margin-top: 0;
-        }
-        .performance-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
-        }
-        .metric-card {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            border-top: 4px solid #d8261c;
-        }
-        .metric-value {
-            font-size: 2.2em;
-            color: #d8261c;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        .metric-label {
-            color: #444444;
-            font-size: 0.9em;
-            line-height: 1.4;
-        }
-        .phase-section {
-            background: #f5f6f7;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .phase-section h3 {
-            color: #d8261c;
-            margin-bottom: 20px;
-            margin-top: 0;
-        }
-        .comparison-table {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 30px 0;
-            overflow-x: auto;
-        }
-        .comparison-table table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #f8f9fa;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .comparison-table th {
-            background: #d8261c;
-            color: white;
-            padding: 12px;
-            text-align: left;
-        }
-        .comparison-table td {
-            padding: 12px;
-            border-bottom: 1px solid #444;
-        }
-        .comparison-table tr:last-child td {
-            border-bottom: none;
-        }
-        .good-performance {
-            color: #28a745;
-            font-weight: 600;
-        }
-        .moderate-performance {
-            color: #ffc107;
-            font-weight: 600;
-        }
-        .poor-performance {
-            color: #dc3545;
-            font-weight: 600;
-        }
-        .rating-analysis {
-            background: #f5f6f7;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .rating-analysis h3 {
-            color: #d8261c;
-            margin-bottom: 20px;
-            margin-top: 0;
-        }
-        .rating-bar {
-            display: flex;
-            align-items: center;
-            margin: 15px 0;
-        }
-        .rating-label {
-            width: 140px;
-            color: #444444;
-            font-size: 0.9em;
-        }
-        .rating-value {
-            width: 60px;
-            color: #d8261c;
-            font-weight: 600;
-            text-align: right;
-            margin-right: 15px;
-        }
-        .rating-visual {
-            flex: 1;
-            height: 20px;
-            background: #444;
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-        }
-        .rating-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #d8261c, #17a2b8);
-            border-radius: 10px;
-        }
-        .confusion-analysis {
-            background: #f5f6f7;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .confusion-analysis h3 {
-            color: #d8261c;
-            margin-bottom: 20px;
-            margin-top: 0;
-        }
-        .category-tier {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-        .tier-perfect {
-            border-left: 4px solid #28a745;
-        }
-        .tier-high {
-            border-left: 4px solid #d8261c;
-        }
-        .tier-moderate {
-            border-left: 4px solid #ffc107;
-        }
-        .tier-challenging {
-            border-left: 4px solid #dc3545;
-        }
-        .category-tier h4 {
-            margin: 0 0 10px 0;
-        }
-        .tier-perfect h4 {
-            color: #28a745;
-        }
-        .tier-high h4 {
-            color: #d8261c;
-        }
-        .tier-moderate h4 {
-            color: #ffc107;
-        }
-        .tier-challenging h4 {
-            color: #dc3545;
-        }
-        .user-feedback {
-            background: #f5f6f7;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .user-feedback h3 {
-            color: #d8261c;
-            margin-bottom: 20px;
-            margin-top: 0;
-        }
-        .feedback-item {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 4px solid #6f42c1;
-        }
-        .feedback-stat {
-            color: #6f42c1;
-            font-weight: 600;
-        }
-        .image-showcase {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .image-showcase img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        }
-    </style>
-    <link rel="stylesheet" href="blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Measuring Success: User Analytics and Performance",
+  "url": "https://sandpapat.github.io/blog5.html",
+  "datePublished": "2025-09",
+  "inLanguage": "en-GB",
+  "description": "Part 5 of the Thaislate series: results of the Thaislate user study, usage analytics and system performance.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sandpapat.github.io/#person",
+    "name": "Papatchol Thientong",
+    "url": "https://sandpapat.github.io/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "The Thaislate series",
+    "url": "https://sandpapat.github.io/projects.html#writing"
+  },
+  "position": 5
+}
+    </script>
 </head>
 <body>
-    <div class="blog-page">
-        <div class="wrapper">
-            <div class="back-to-portfolio">
-                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-                <span class="series-label">The Thaislate series (2025) · Part 5 of 5</span>
-            </div>
+    <div class="page">
+        <header class="masthead">
+            <a class="masthead-name" href="index.html">Papatchol Thientong</a>
+            <nav aria-label="Pages">
+                <a href="index.html">Home</a>
+                <a href="research.html">Research</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="CV.pdf">CV</a>
+                <a href="about.html">About</a>
+            </nav>
+        </header>
 
-            <div class="blog-header">
-                <h1>Measuring Success: User Analytics and Performance</h1>
-                <div class="blog-meta">
-                    <span class="blog-category">Data Analysis</span>
-                    <span>September 2025</span> • <span>6 min read</span>
+        <main>
+            <article class="post">
+                <div class="post-head">
+                    <h1>Measuring Success: User Analytics and Performance</h1>
+                    <p class="post-meta">The Thaislate series, part 5 of 5. September 2025. 6 min read.</p>
                 </div>
-            </div>
-
-            <div class="image-showcase">
+                <div class="post-body">
+                <div class="image-showcase">
                 <img src="images/Thaislate figures/System_performance.jpg" alt="System Performance Dashboard">
             </div>
 
-            <div class="blog-content">
                 <div class="highlight-box">
                     <p><strong>Overview:</strong> The disconnect between technical performance (74% pipeline accuracy) and user satisfaction (4.33/5) revealed important insights about what learners truly value in educational technology. This comprehensive evaluation across technical and user dimensions provides crucial insights for the future of educational AI.</p>
                 </div>
@@ -450,7 +201,7 @@
                         <div class="rating-label">Translation Accuracy</div>
                         <div class="rating-value">4.08/5</div>
                         <div class="rating-visual">
-                            <div class="rating-fill" style="width: 81.6%;"></div>
+                            <div class="rating-fill"></div>
                         </div>
                     </div>
 
@@ -458,7 +209,7 @@
                         <div class="rating-label">Translation Fluency</div>
                         <div class="rating-value">4.19/5</div>
                         <div class="rating-visual">
-                            <div class="rating-fill" style="width: 83.8%;"></div>
+                            <div class="rating-fill"></div>
                         </div>
                     </div>
 
@@ -466,7 +217,7 @@
                         <div class="rating-label">Explanation Quality</div>
                         <div class="rating-value">4.33/5</div>
                         <div class="rating-visual">
-                            <div class="rating-fill" style="width: 86.6%;"></div>
+                            <div class="rating-fill"></div>
                         </div>
                     </div>
 
@@ -474,11 +225,11 @@
                         <div class="rating-label">Educational Value</div>
                         <div class="rating-value">4.27/5</div>
                         <div class="rating-visual">
-                            <div class="rating-fill" style="width: 85.4%;"></div>
+                            <div class="rating-fill"></div>
                         </div>
                     </div>
 
-                    <div style="margin-top: 20px; padding: 15px; background: #333; border-radius: 8px;">
+                    <div>
                         <strong>Overall Average: 4.22/5</strong> (84.4% satisfaction rate)
                     </div>
                 </div>
@@ -583,7 +334,7 @@
                 <p>Several critical insights emerged from this comprehensive evaluation:</p>
 
                 <ul>
-                    <li><strong>User Value vs. Technical Perfection:</strong> Learners prioritize clear, helpful explanations over perfect accuracy</li>
+                    <li><strong>User Value vs. Technical Perfection:</strong> Learners prioritise clear, helpful explanations over perfect accuracy</li>
                     <li><strong>Context Matters More Than Precision:</strong> Educational context and explanation quality drive satisfaction more than classification precision</li>
                     <li><strong>Consistency Beats Complexity:</strong> Reliable, consistent responses (even if imperfect) build more trust than inconsistent high-accuracy results</li>
                     <li><strong>Pipeline Integration is Complex:</strong> Real-world performance significantly differs from isolated model testing</li>
@@ -597,7 +348,7 @@
                 <div class="phase-section">
                     <h3>Design Principles Validated</h3>
                     <ul>
-                        <li><strong>Explanation-Centered Design:</strong> Focus on clear, educational explanations rather than just accuracy metrics</li>
+                        <li><strong>Explanation-Centred Design:</strong> Focus on clear, educational explanations rather than just accuracy metrics</li>
                         <li><strong>User-Centric Evaluation:</strong> Technical metrics alone don't predict educational effectiveness</li>
                         <li><strong>Transparent Limitations:</strong> Honest communication about system capabilities builds more trust than hidden complexity</li>
                         <li><strong>Iterative Improvement:</strong> Strong user acceptance provides foundation for incremental technical improvements</li>
@@ -611,24 +362,29 @@
                 <div class="highlight-box">
                     <h3>Complete the Journey</h3>
                     <p>Explore the technical foundations behind these results:</p>
-                    <ul style="margin-top: 15px;">
-                        <li><a href="blog2.html" style="color: #d8261c;">Building the Neural Pipeline: From Translation to Explanation</a></li>
-                        <li><a href="blog3.html" style="color: #d8261c;">Training a Custom BERT Classifier for Thai-English Tenses</a></li>
-                        <li><a href="blog4.html" style="color: #d8261c;">User Experience Design for Language Learning</a></li>
+                    <ul>
+                        <li><a href="blog2.html">Building the Neural Pipeline: From Translation to Explanation</a></li>
+                        <li><a href="blog3.html">Training a Custom BERT Classifier for Thai-English Tenses</a></li>
+                        <li><a href="blog4.html">User Experience Design for Language Learning</a></li>
                     </ul>
                 </div>
 
-                <div style="text-align: center; margin: 40px 0;">
-                    <a href="https://github.com/sandpapat/Thaislate" target="_blank" style="background: #333; color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; margin: 0 10px;">
-                        <i class="fa-brands fa-github"></i> Source Code
+                <div class="sources cta">
+                    <a href="https://github.com/sandpapat/Thaislate">
+                        Source Code
                     </a>
                 </div>
-            </div>
+                </div>
+                <nav class="post-nav" aria-label="Posts">
+                    <a href="blog4.html" rel="prev">Previous: User Experience Design for Language Learning</a>
+                    <a href="projects.html#writing">All writing</a>
+                </nav>
+            </article>
+        </main>
 
-            <div class="back-to-portfolio" style="margin-top: 40px;">
-                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-            </div>
-        </div>
+        <footer class="colophon">
+            <span>© 2026 Papatchol Thientong</span>
+        </footer>
     </div>
 </body>
 </html>

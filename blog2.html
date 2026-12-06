@@ -2,243 +2,75 @@
 <html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Building the Neural Pipeline: From Translation to Explanation | Papatchol (Sand) Thientong</title>
-    <link rel="stylesheet" href="style.css">
-    <!----Font awesome cdn  font icon css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <!----Google Fonts - Big Shoulders Display, IBM Plex -->
+    <meta name="description" content="Part 2 of the Thaislate series: the pipeline that translates Thai, classifies the English tense and generates an explanation.">
+    <link rel="canonical" href="https://sandpapat.github.io/blog2.html">
+    <meta property="og:title" content="Building the Neural Pipeline: From Translation to Explanation | Papatchol (Sand) Thientong">
+    <meta property="og:description" content="Part 2 of the Thaislate series: the pipeline that translates Thai, classifies the English tense and generates an explanation.">
+    <meta property="og:url" content="https://sandpapat.github.io/blog2.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://sandpapat.github.io/images/my_photo_converted.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        /* Force light theme for blog pages */
-        html {
-            background: #eceef0 !important;
-        }
-
-        .blog-page {
-            min-height: 100vh;
-            background-color: #eceef0;
-            color: #222222;
-            padding: 40px 0;
-        }
-        .blog-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .blog-header h1 {
-            font-size: 2.5em;
-            color: #d8261c;
-            margin-bottom: 10px;
-        }
-        .blog-meta {
-            color: #666666;
-            margin-bottom: 20px;
-        }
-        .blog-category {
-            background: #ff6b6b;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            margin-right: 10px;
-        }
-        .back-to-portfolio {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .back-to-portfolio a {
-            color: #d8261c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .back-to-portfolio a:hover {
-            text-decoration: underline;
-        }
-        .blog-content {
-            max-width: 800px;
-            margin: 0 auto;
-            line-height: 1.6;
-            padding: 0 20px;
-        }
-        .blog-content h2 {
-            color: #d8261c;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            font-size: 1.8em;
-        }
-        .blog-content h3 {
-            color: #444444;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            font-size: 1.4em;
-        }
-        .blog-content p {
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-        .highlight-box {
-            background: #f8f9fa;
-            border-left: 4px solid #d8261c;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-        .phase-box {
-            background: #f5f6f7;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-            border-left: 4px solid #ff6b6b;
-        }
-        .phase-box h3 {
-            color: #ff6b6b;
-            margin-bottom: 15px;
-            margin-top: 0;
-        }
-        .architecture-overview {
-            background: linear-gradient(135deg, #d8261c20, #d8261c10);
-            border: 2px solid #d8261c;
-            padding: 25px;
-            border-radius: 15px;
-            margin: 30px 0;
-        }
-        .architecture-overview h3 {
-            color: #d8261c;
-            margin-bottom: 15px;
-            margin-top: 0;
-        }
-        .model-list {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        .model-list li {
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-        .model-list strong {
-            color: #d8261c;
-        }
-        .blog-image {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .blog-image img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        }
-        .tech-stack {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .tech-stack h3 {
-            color: #d8261c;
-            margin-bottom: 20px;
-            margin-top: 0;
-        }
-        .tech-item {
-            margin-bottom: 10px;
-            padding: 8px 12px;
-            background: #f8f9fa;
-            border-radius: 5px;
-            display: inline-block;
-            margin-right: 10px;
-            margin-bottom: 10px;
-        }
-        .preprocessing-table {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 30px 0;
-            overflow-x: auto;
-        }
-        .preprocessing-table table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #f8f9fa;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .preprocessing-table th {
-            background: #d8261c;
-            color: white;
-            padding: 12px;
-            text-align: left;
-        }
-        .preprocessing-table td {
-            padding: 12px;
-            border-bottom: 1px solid #444;
-        }
-        .preprocessing-table tr:last-child td {
-            border-bottom: none;
-        }
-        .code-example {
-            background: #1a1a1a;
-            border: 1px solid #444;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
-            font-family: 'Courier New', monospace;
-            color: #e5e5e5;
-            overflow-x: auto;
-        }
-        .advantages-list {
-            background: #f5f6f7;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        .advantages-list h4 {
-            color: #d8261c;
-            margin-bottom: 15px;
-            margin-top: 0;
-        }
-        .advantages-list li {
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-        .advantages-list strong {
-            color: #444444;
-        }
-    </style>
-    <link rel="stylesheet" href="blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building the Neural Pipeline: From Translation to Explanation",
+  "url": "https://sandpapat.github.io/blog2.html",
+  "datePublished": "2025-09",
+  "inLanguage": "en-GB",
+  "description": "Part 2 of the Thaislate series: the pipeline that translates Thai, classifies the English tense and generates an explanation.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sandpapat.github.io/#person",
+    "name": "Papatchol Thientong",
+    "url": "https://sandpapat.github.io/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "The Thaislate series",
+    "url": "https://sandpapat.github.io/projects.html#writing"
+  },
+  "position": 2
+}
+    </script>
 </head>
 <body>
-    <div class="blog-page">
-        <div class="wrapper">
-            <div class="back-to-portfolio">
-                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-                <span class="series-label">The Thaislate series (2025) · Part 2 of 5</span>
-            </div>
+    <div class="page">
+        <header class="masthead">
+            <a class="masthead-name" href="index.html">Papatchol Thientong</a>
+            <nav aria-label="Pages">
+                <a href="index.html">Home</a>
+                <a href="research.html">Research</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="CV.pdf">CV</a>
+                <a href="about.html">About</a>
+            </nav>
+        </header>
 
-            <div class="blog-header">
-                <h1>Building the Neural Pipeline: From Translation to Explanation</h1>
-                <div class="blog-meta">
-                    <span class="blog-category">Research</span>
-                    <span>September 2025</span> • <span>6 min read</span>
+        <main>
+            <article class="post">
+                <div class="post-head">
+                    <h1>Building the Neural Pipeline: From Translation to Explanation</h1>
+                    <p class="post-meta">The Thaislate series, part 2 of 5. September 2025. 6 min read.</p>
                 </div>
-            </div>
-
-            <div class="blog-image">
+                <div class="post-body">
+                <div class="blog-image">
                 <img src="images/Thaislate figures/complete_architecture.png" alt="Complete Thaislate Architecture">
             </div>
 
-            <div class="blog-content">
                 <div class="highlight-box">
                     <p><strong>Overview:</strong> Thaislate employs a sophisticated three-layer neural pipeline that transforms Thai input into contextual English grammar explanations. This post explores the architecture that emerged through iterative development and the technical decisions that made educational AI possible.</p>
                 </div>
 
                 <h2>The Evolution of Architecture: A Journey of Discovery</h2>
 
-                <p>The development of Thaislate wasn't a straight path from conception to implementation. Instead, it represents a journey of discovery where initial limitations revealed the need for specialized approaches, ultimately leading to innovative solutions for educational natural language processing.</p>
+                <p>The development of Thaislate wasn't a straight path from conception to implementation. Instead, it represents a journey of discovery where initial limitations revealed the need for specialised approaches, ultimately leading to innovative solutions for educational natural language processing.</p>
 
                 <div class="phase-box">
                     <h3>Phase 1: The Monolithic Vision</h3>
@@ -249,9 +81,9 @@
 
                 <div class="phase-box">
                     <h3>Phase 2: Pipeline Architecture Discovery</h3>
-                    <p>The three-stage pipeline architecture emerged organically through trial-and-error within Google Colab's experimental environment. While testing different model combinations and approaches, it became evident that specialized models working in sequence could achieve superior results compared to any single general-purpose system.</p>
+                    <p>The three-stage pipeline architecture emerged organically through trial-and-error within Google Colab's experimental environment. While testing different model combinations and approaches, it became evident that specialised models working in sequence could achieve superior results compared to any single general-purpose system.</p>
 
-                    <p><strong>Key Insight:</strong> Translation → Classification → Explanation as separate, specialized processes outperformed all attempts at unified models. This discovery became the foundation of the entire system design.</p>
+                    <p><strong>Key Insight:</strong> Translation → Classification → Explanation as separate, specialised processes outperformed all attempts at unified models. This discovery became the foundation of the entire system design.</p>
                 </div>
 
                 <div class="phase-box">
@@ -266,7 +98,7 @@
                 </div>
 
                 <div class="architecture-overview">
-                    <h3>Three-Model Architecture: Specialized Excellence</h3>
+                    <h3>Three-Model Architecture: Specialised Excellence</h3>
                     <p>The development journey culminated in a three-model architecture where each component serves a distinct educational function, validated through practical deployment and user testing.</p>
                 </div>
 
@@ -276,7 +108,7 @@
 
                 <h2>Technical Stack and Implementation</h2>
 
-                <p>The implementation leverages multiple specialized libraries to create a robust educational platform:</p>
+                <p>The implementation leverages multiple specialised libraries to create a robust educational platform:</p>
 
                 <div class="tech-stack">
                     <h3>Core Technologies</h3>
@@ -289,15 +121,15 @@
                     <div class="tech-item">Flask-Babel 2.0.0</div>
                 </div>
 
-                <h2>The Three Specialized Models</h2>
+                <h2>The Three Specialised Models</h2>
 
                 <div class="model-list">
                     <h3>1. Translation Model: Typhoon Translate 4B</h3>
                     <ul>
                         <li><strong>Purpose:</strong> Convert Thai learner input into analysable English text</li>
-                        <li><strong>Specialization:</strong> Thai-English language pairs with temporal marker preservation</li>
+                        <li><strong>Specialisation:</strong> Thai-English language pairs with temporal marker preservation</li>
                         <li><strong>Key Advantage:</strong> 67.2% win rate against major competitors including GPT-4 variants</li>
-                        <li><strong>Implementation:</strong> GGUF quantization for CPU-only deployment</li>
+                        <li><strong>Implementation:</strong> GGUF quantisation for CPU-only deployment</li>
                     </ul>
                 </div>
 
@@ -305,7 +137,7 @@
                     <h3>2. Classification Model: Custom XLM-RoBERTa</h3>
                     <ul>
                         <li><strong>Purpose:</strong> Identify specific English tense categories (24 classifications)</li>
-                        <li><strong>Specialization:</strong> Thai learner-specific temporal distinctions</li>
+                        <li><strong>Specialisation:</strong> Thai learner-specific temporal distinctions</li>
                         <li><strong>Key Advantage:</strong> 94.7% accuracy with consistency across identical inputs</li>
                         <li><strong>Innovation:</strong> Hierarchical taxonomy designed for educational contexts</li>
                     </ul>
@@ -315,7 +147,7 @@
                     <h3>3. Explanation Model: Typhoon 2.1 12B</h3>
                     <ul>
                         <li><strong>Purpose:</strong> Generate pedagogically appropriate grammar explanations</li>
-                        <li><strong>Specialization:</strong> Educational content tailored for Thai learners</li>
+                        <li><strong>Specialisation:</strong> Educational content tailored for Thai learners</li>
                         <li><strong>Key Advantage:</strong> Context-aware explanations bridging Thai-English concepts</li>
                         <li><strong>Implementation:</strong> API-based for optimal quality and resource management</li>
                     </ul>
@@ -324,10 +156,10 @@
                 <div class="advantages-list">
                     <h4>Advantages of the Three-Model Approach</h4>
                     <ul>
-                        <li><strong>Task-Specific Optimization:</strong> Each model can be fine-tuned for its particular educational function</li>
+                        <li><strong>Task-Specific Optimisation:</strong> Each model can be fine-tuned for its particular educational function</li>
                         <li><strong>Performance Reliability:</strong> Higher accuracy than general-purpose alternatives in comparative evaluation</li>
                         <li><strong>Independent Improvement:</strong> Models can be upgraded or replaced without affecting the entire system</li>
-                        <li><strong>Computational Efficiency:</strong> Resource allocation optimized for each model's specific requirements</li>
+                        <li><strong>Computational Efficiency:</strong> Resource allocation optimised for each model's specific requirements</li>
                     </ul>
                 </div>
 
@@ -380,7 +212,7 @@
 Translate this Thai text to English: {thai_input}
                 </div>
 
-                <p>This simple approach reflects the specialized nature of Typhoon Translate, which was trained specifically for Thai-English translation tasks and achieves optimal performance through direct prompts without complex instructional formatting.</p>
+                <p>This simple approach reflects the specialised nature of Typhoon Translate, which was trained specifically for Thai-English translation tasks and achieves optimal performance through direct prompts without complex instructional formatting.</p>
 
                 <div class="blog-image">
                     <img src="images/Thaislate figures/Multi-stage processing pipeline.png" alt="Multi-stage Processing Pipeline">
@@ -388,10 +220,10 @@ Translate this Thai text to English: {thai_input}
 
                 <h2>Data Flow and Integration Strategy</h2>
 
-                <p>The pipeline orchestrates three specialized models in sequential processing to transform Thai learner input into detailed English grammar instruction. The integration strategy emphasizes:</p>
+                <p>The pipeline orchestrates three specialised models in sequential processing to transform Thai learner input into detailed English grammar instruction. The integration strategy emphasises:</p>
 
                 <ul>
-                    <li><strong>Data Flow Optimization:</strong> Each stage produces output optimized for the next component</li>
+                    <li><strong>Data Flow Optimisation:</strong> Each stage produces output optimised for the next component</li>
                     <li><strong>Educational Coherence:</strong> Maintaining pedagogical context throughout the processing chain</li>
                     <li><strong>Error Propagation Management:</strong> Handling failures gracefully while providing educational value</li>
                     <li><strong>Context Preservation:</strong> Maintaining original Thai context for culturally appropriate explanations</li>
@@ -399,7 +231,7 @@ Translate this Thai text to English: {thai_input}
 
                 <h2>Performance and Reliability</h2>
 
-                <p>The specialized architecture demonstrates significant advantages over monolithic approaches:</p>
+                <p>The specialised architecture demonstrates significant advantages over monolithic approaches:</p>
 
                 <ul>
                     <li><strong>Translation:</strong> 93.2% fluency rating in user evaluations</li>
@@ -415,29 +247,35 @@ Translate this Thai text to English: {thai_input}
 
                 <h2>Looking Forward</h2>
 
-                <p>The three-model architecture establishes a foundation for future educational NLP systems. The specialized approach demonstrates that task-specific optimization can outperform general-purpose solutions in educational contexts, providing a model for similar cross-linguistic learning challenges.</p>
+                <p>The three-model architecture establishes a foundation for future educational NLP systems. The specialised approach demonstrates that task-specific optimisation can outperform general-purpose solutions in educational contexts, providing a model for similar cross-linguistic learning challenges.</p>
 
                 <div class="highlight-box">
                     <h3>Continue the Journey</h3>
                     <p>Explore more technical details:</p>
-                    <ul style="margin-top: 15px;">
-                        <li><a href="blog3.html" style="color: #d8261c;">Training a Custom BERT Classifier for Thai-English Tenses</a></li>
-                        <li><a href="blog4.html" style="color: #d8261c;">User Experience Design for Language Learning</a></li>
-                        <li><a href="blog5.html" style="color: #d8261c;">Measuring Success: User Analytics and Performance</a></li>
+                    <ul>
+                        <li><a href="blog3.html">Training a Custom BERT Classifier for Thai-English Tenses</a></li>
+                        <li><a href="blog4.html">User Experience Design for Language Learning</a></li>
+                        <li><a href="blog5.html">Measuring Success: User Analytics and Performance</a></li>
                     </ul>
                 </div>
 
-                <div style="text-align: center; margin: 40px 0;">
-                    <a href="https://github.com/sandpapat/Thaislate" target="_blank" style="background: #333; color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; margin: 0 10px;">
-                        <i class="fa-brands fa-github"></i> Source Code
+                <div class="sources cta">
+                    <a href="https://github.com/sandpapat/Thaislate">
+                        Source Code
                     </a>
                 </div>
-            </div>
+                </div>
+                <nav class="post-nav" aria-label="Posts">
+                    <a href="blog1.html" rel="prev">Previous: Introducing Thaislate: AI-Powered Grammar Learning</a>
+                    <a href="blog3.html" rel="next">Next: Training a Custom BERT Classifier for Thai-English Tenses</a>
+                    <a href="projects.html#writing">All writing</a>
+                </nav>
+            </article>
+        </main>
 
-            <div class="back-to-portfolio" style="margin-top: 40px;">
-                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-            </div>
-        </div>
+        <footer class="colophon">
+            <span>© 2026 Papatchol Thientong</span>
+        </footer>
     </div>
 </body>
 </html>
